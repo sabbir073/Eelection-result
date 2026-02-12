@@ -1,26 +1,243 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-bangla), "Noto Sans Bengali", sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ===== Base ===== */
+body {
+  background: #ECEFF1;
+  overflow: hidden;
+}
+
+/* ===== Flip Digit ===== */
+.flip-digit-wrapper {
+  display: inline-flex;
+  gap: 3px;
+  perspective: 800px;
+}
+
+.flip-digit {
+  position: relative;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: none !important;
+}
+
+/* Default: deep midnight blue outline */
+.flip-digit {
+  background: #FFFFFF !important;
+  border: 1px solid #0A1045 !important;
+  color: #0A1045 !important;
+}
+
+.flip-digit .digit-top {
+  background: #FFFFFF !important;
+  color: #0A1045 !important;
+}
+
+.flip-digit .digit-bottom {
+  background: #FFFFFF !important;
+  color: #0A1045 !important;
+}
+
+/* Teal variant: deep emerald outline */
+.flip-digit.flip-teal {
+  background: #FFFFFF !important;
+  border: 1px solid #004D40 !important;
+  color: #004D40 !important;
+}
+
+.flip-digit.flip-teal .digit-top {
+  background: #FFFFFF !important;
+  color: #004D40 !important;
+}
+
+.flip-digit.flip-teal .digit-bottom {
+  background: #FFFFFF !important;
+  color: #004D40 !important;
+}
+
+/* Dark variant outline */
+.flip-digit.flip-dark {
+  background: #FFFFFF !important;
+  border: 1px solid #263238 !important;
+  color: #263238 !important;
+}
+
+.flip-digit.flip-dark .digit-top {
+  background: #FFFFFF !important;
+  color: #263238 !important;
+}
+
+.flip-digit.flip-dark .digit-bottom {
+  background: #FFFFFF !important;
+  color: #263238 !important;
+}
+
+/* Flip Card - Static */
+.flip-digit .digit-top,
+.flip-digit .digit-bottom {
+  position: absolute;
+  width: 100%;
+  height: 50%;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.flip-digit .digit-top {
+  top: 0;
+  align-items: flex-end;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1) !important;
+}
+
+.flip-digit .digit-top span {
+  transform: translateY(50%);
+}
+
+.flip-digit .digit-bottom {
+  bottom: 0;
+  align-items: flex-start;
+}
+
+.flip-digit .digit-bottom span {
+  transform: translateY(-50%);
+}
+
+/* Flip Card - Animating */
+.flip-card {
+  position: absolute;
+  width: 100%;
+  height: 50%;
+  overflow: hidden;
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+}
+
+.flip-card-top {
+  top: 0;
+  transform-origin: bottom center;
+  animation: flipTop 0.35s ease-in forwards;
+  z-index: 2;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Inherit background/color from parent variant */
+.flip-digit .flip-card-top {
+  background: #FFFFFF !important;
+  color: #0A1045 !important;
+}
+
+.flip-digit.flip-teal .flip-card-top {
+  background: #FFFFFF !important;
+  color: #004D40 !important;
+}
+
+.flip-digit.flip-dark .flip-card-top {
+  background: #FFFFFF !important;
+  color: #263238 !important;
+}
+
+.flip-card-top span {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.flip-card-top span>span {
+  transform: translateY(50%);
+}
+
+.flip-card-bottom {
+  bottom: 0;
+  transform-origin: top center;
+  animation: flipBot 0.35s 0.15s ease-out forwards;
+  transform: rotateX(90deg);
+  z-index: 2;
+}
+
+.flip-digit .flip-card-bottom {
+  background: #FFFFFF !important;
+  color: #0A1045 !important;
+}
+
+.flip-digit.flip-teal .flip-card-bottom {
+  background: #FFFFFF !important;
+  color: #004D40 !important;
+}
+
+.flip-digit.flip-dark .flip-card-bottom {
+  background: #FFFFFF !important;
+  color: #263238 !important;
+}
+
+.flip-card-bottom span {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.flip-card-bottom span>span {
+  transform: translateY(-50%);
+}
+
+@keyframes flipTop {
+  from {
+    transform: rotateX(0deg);
+  }
+
+  to {
+    transform: rotateX(-90deg);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes flipBot {
+  from {
+    transform: rotateX(90deg);
+  }
+
+  to {
+    transform: rotateX(0deg);
+  }
+}
+
+/* ===== Live Pulse ===== */
+@keyframes livePulse {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.4;
+  }
+}
+
+.live-dot {
+  animation: livePulse 1.2s ease-in-out infinite;
+}
+
+/* ===== Gradient Border ===== */
+.gradient-border {
+  border: 2px solid transparent;
+  border-image: linear-gradient(135deg, #1B2838, #2196F3, #F39C12, #E74C3C, #1B2838) 1;
+}
+
+.gradient-border-tb {
+  border-top: 3px solid transparent;
+  border-bottom: 3px solid transparent;
+  border-image: linear-gradient(90deg, #1B2838, #2196F3, #F39C12, #E74C3C, #1B2838) 1;
+}
+
+.gradient-border-t {
+  border-top: 3px solid transparent;
+  border-image: linear-gradient(90deg, #1B2838, #2196F3, #F39C12, #E74C3C, #1B2838) 1;
 }
